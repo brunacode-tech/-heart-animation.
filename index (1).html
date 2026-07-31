@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>I Love You ❤️</title>
+<style>
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+}
+canvas{
+    display:block;
+}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+resize();
+window.onresize=resize;
+
+ctx.font="12px Arial";
+ctx.fillStyle="#ffb6c1";
+ctx.textAlign="center";
+
+let scale=11;
+let i=0;
+
+function draw(){
+
+    if(scale>16)return;
+
+    let angle=i*Math.PI*2/120;
+
+    let x=16*Math.pow(Math.sin(angle),3)*scale;
+    let y=(13*Math.cos(angle)-5*Math.cos(2*angle)-2*Math.cos(3*angle)-Math.cos(4*angle))*scale;
+
+    ctx.fillText("I love you",
+        canvas.width/2+x,
+        canvas.height/2-y);
+
+    i++;
+
+    if(i>=120){
+        i=0;
+        scale++;
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
